@@ -30,7 +30,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import ui
 from core.cli import Extra, run
 from texas_holdem import drills as holdem_drills
 from texas_holdem import lessons

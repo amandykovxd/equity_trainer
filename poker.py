@@ -11,7 +11,7 @@
     python3 poker.py terms --markdown    пересобрать GLOSSARY.md
     python3 poker.py test                самопроверка всех расчётов
 
-    python3 poker.py holdem equity AhKh --board Kh7h2c --vs KsQd
+    python3 poker.py holdem equity 9h8h --board Kh7h2c --vs KsQd
     python3 poker.py omaha lesson 1
     python3 poker.py razz quiz showdown
 
@@ -263,4 +263,4 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except KeyboardInterrupt:
         print()
-        raise SystemExit(130)
+        raise SystemExit(130) from None

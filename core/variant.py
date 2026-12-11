@@ -7,7 +7,7 @@ equity для любой игры одним и тем же движком.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from .cards import Card

@@ -6,7 +6,6 @@ from typing import Callable, List, Tuple
 from core import ui
 from core.cards import parse_cards, pretty
 from core.equity import equity
-from core.evaluator import describe
 from five_card_draw.rules import VARIANT
 
 

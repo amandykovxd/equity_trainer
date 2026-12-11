@@ -11,8 +11,7 @@ from typing import Callable, List, Tuple
 from core import ui
 from core.cards import parse_cards, pretty
 from core.equity import equity, next_card_outs
-from core.evaluator import describe as describe_any
-from omaha.rules import VARIANT, best_five
+from omaha.rules import VARIANT
 
 
 def lesson_rules() -> None:

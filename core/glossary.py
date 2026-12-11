@@ -14,8 +14,8 @@
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Sequence, Tuple
 
 # Группы терминов — в порядке, в котором их осмысленно читать.
 GROUPS = [

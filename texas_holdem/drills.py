@@ -117,39 +117,3 @@ def quiz_preflop(rounds: int = 10, rng: Optional[random.Random] = None) -> None:
     report(correct, rounds)
 
 
-def quiz_preflop(rounds: int = 10, rng: Optional[random.Random] = None) -> None:
-    """«Играть или сбросить?» — фильтр стартовых рук."""
-    rng = rng or random.Random()
-    ui.title("Квиз: стартовые руки")
-    ui.para("""
-        Вам сдали две карты, до вас никто не повышал. Повышать или
-        сбрасывать? Ориентир — таблица из урока 6: группы «премиум»,
-        «сильная» и «играбельная» играем, «мусор» сбрасываем.
-    """)
-    correct = 0
-    for round_number in range(1, rounds + 1):
-        deck = full_deck()
-        rng.shuffle(deck)
-        hero = deck[:2]
-        notation, tier, advice = ranges.advice_for(hero)
-
-        ui.section("Вопрос %d из %d" % (round_number, rounds))
-        print("  Ваши карты: %s   (обозначение: %s)" % (pretty(hero), notation))
-        print()
-        answer = ui.ask_choice("Ваше решение: r — рейз, f — фолд", "rf")
-        should_raise = tier != ranges.TIER_FOLD
-
-        if (answer == "r") == should_raise:
-            correct += 1
-            ui.good("Верно. Группа: %s." % ranges.TIER_NAMES[tier])
-        else:
-            ui.bad("Группа: %s — здесь правильнее %s."
-                   % (ranges.TIER_NAMES[tier], "рейз" if should_raise else "фолд"))
-        ui.para(advice, indent=5)
-        result = equity(VARIANT, [hero, []], iterations=3000)
-        print("     Equity против одной случайной руки: %.1f%%"
-              % (result.hero_equity * 100))
-
-    report(correct, rounds)
-
-

@@ -72,7 +72,7 @@ def lesson_probabilities() -> None:
     import random
 
     from core.cards import full_deck
-    from core.evaluator import CATEGORY_NAMES_RU, CATEGORY_ORDER
+    from core.evaluator import CATEGORY_ORDER
     from core.evaluator import evaluate as evaluate_full
     from short_deck.rules import evaluate as evaluate_short
 

@@ -8,11 +8,11 @@
 from __future__ import annotations
 
 import random
-from typing import List, Optional, Sequence, Tuple
+from typing import List, Optional, Tuple
 
 from . import ui
 from .cards import Card, pretty
-from .equity import equity, next_card_outs, pot_shares, required_equity
+from .equity import equity, pot_shares, required_equity
 from .variant import SPLIT, Variant
 
 Deal = Tuple[List[Card], List[Card]]   # (карты игрока, борд)
