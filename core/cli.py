@@ -13,7 +13,7 @@ from typing import Callable, List, Optional, Sequence
 from . import drills, glossary, ui
 from .calculator import analyze
 from .cards import BadCard, Card, parse_cards, pretty
-from .variant import SPLIT, Variant
+from .variant import Variant
 
 
 @dataclass

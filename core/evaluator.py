@@ -10,7 +10,6 @@
 """
 from __future__ import annotations
 
-from collections import Counter
 from itertools import combinations
 from typing import Iterable, List, Sequence, Tuple
 
@@ -187,9 +186,12 @@ def category_of(cards: Sequence[Card]) -> int:
     return evaluate(cards)[0]
 
 
-def describe(cards: Sequence[Card]) -> str:
-    """Человеческое название комбинации: «Пара королей», «Флеш до туза»."""
-    score = evaluate(cards)
+def describe(cards: Sequence[Card], wheel: bool = True) -> str:
+    """Человеческое название комбинации: «Пара королей», «Флеш до туза».
+
+    wheel=False — как в evaluate(): без стрита A-2-3-4-5 (для лоуболла 2-7).
+    """
+    score = evaluate(cards, wheel)
     category = score[0]
     name = CATEGORY_NAMES_RU[category]
 

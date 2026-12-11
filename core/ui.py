@@ -126,7 +126,7 @@ def ask(prompt: str, default: Optional[str] = None) -> str:
         answer = input(color("  " + prompt + suffix + ": ", BOLD)).strip()
     except (EOFError, KeyboardInterrupt):
         print()
-        raise SystemExit(0)
+        raise SystemExit(0) from None
     return answer or (default or "")
 
 

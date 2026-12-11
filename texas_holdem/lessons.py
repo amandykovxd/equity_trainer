@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Callable, List, Tuple
 
 from core import ui
-from core.cards import Card, parse_cards, pretty
+from core.cards import parse_cards, pretty
 from core.equity import (
     equity,
     exact_improve_chance,

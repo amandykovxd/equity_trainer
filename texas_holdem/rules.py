@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-from typing import Optional, Sequence, Tuple
+from typing import Sequence, Tuple
 
 from core.cards import Card, full_deck
 from core.evaluator import (CATEGORY_NAMES_RU, CATEGORY_ORDER,

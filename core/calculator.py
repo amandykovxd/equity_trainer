@@ -7,7 +7,7 @@ equity_calculator.py в папках разновидностей.
 """
 from __future__ import annotations
 
-from typing import List, Optional, Sequence
+from typing import Optional, Sequence
 
 from . import ui
 from .cards import Card, pretty

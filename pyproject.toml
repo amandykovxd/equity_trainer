@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equity-trainer"
+version = "0.1.0"
+description = "Terminal poker equity calculator and trainer for nine variants, from hold'em to badugi (Russian-language UI)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "amandykovxd" }]
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Games/Entertainment",
+    "Natural Language :: Russian",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.urls]
+Repository = "https://github.com/amandykovxd/equity_trainer"
+
+[project.scripts]
+poker = "poker:main"
+
+[tool.setuptools]
+py-modules = ["poker", "trainer", "selftest"]
+packages = [
+    "core",
+    "texas_holdem",
+    "omaha",
+    "omaha_hi_lo",
+    "short_deck",
+    "five_card_draw",
+    "seven_card_stud",
+    "razz",
+    "deuce_to_seven",
+    "badugi",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "slow: full preflop enumeration (1.7M boards); deselect with -m 'not slow'",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+# zip(strict=...) would change behaviour in a few places on purpose
+# (pairwise ladders like zip(xs, xs[1:])).
+ignore = ["B905"]
